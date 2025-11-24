@@ -1,0 +1,7 @@
+@use "sass:math";
+@use "../variables/sizes" as *;
+
+@function vmin($target, $viewport: $viewport-mobile) {
+  $vw-context: ($viewport * 0.01) * 1px;
+  @return math.div($target, $vw-context) * 1vmin;
+}
