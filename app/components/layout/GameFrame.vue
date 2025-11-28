@@ -42,11 +42,11 @@
     align-items: center;
     overflow: hidden;
     min-height: vmin(620px);
-    @media (max-height: 600px) and (orientation: landscape) {
-      min-height: vmin(720px);
-    }
     @include respond(sm) {
       min-height: unset;
+    }
+    @media (max-height: 600px) and (orientation: landscape) {
+      min-height: vmin(720px);
     }
     &__slot-machine {
       display: flex;
@@ -57,8 +57,7 @@
       @include respond(lg) {
         margin-right: auto;
         margin-left: 40px;
-
-  max-width: vmin(380px);
+        max-width: vmin(380px);
       }
     }
     // &__hero {
