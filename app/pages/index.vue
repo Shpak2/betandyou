@@ -23,5 +23,9 @@
   .main {
     min-height: 100svh;
     background: url(~/assets/images/bg.webp) no-repeat top center/cover;
+    @include respond(lg) {
+      background-image: url(~/assets/images/bg-desk.webp);
+      background-position: center;
+    }
   }
 </style>

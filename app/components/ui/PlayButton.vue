@@ -54,6 +54,7 @@
     width: vmin(95px);
     aspect-ratio: 1 / 1;
     outline: none;
+    cursor: pointer;
     border: none;
     display: flex;
     align-items: center;
@@ -67,9 +68,19 @@
     margin-bottom: vmin(4px);
     transform: translate(0, vmin(700px));
     animation: btn-enter 0.8s ease-out 1.2s forwards, pulseShadow 1.5s infinite ease-in-out 2s;
+    @include respond(lg) {
+      width: 95px;
+      position: absolute;
+      left: 105%;
+    }
     &__icon {
       display: flex;
       width: vmin(87px);
+
+      & svg {
+        width: 100%;
+        height: auto;
+      }
 
       .play-arrow {
         width: 100%;

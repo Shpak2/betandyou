@@ -249,25 +249,37 @@ onMounted(() => {
   transform: translate(0, vmin(700px));
   animation: slot-enter 0.8s ease-out 1s forwards;
 
+  @include respond(lg) {
+    flex-direction: row;
+    // max-width: 744px;
+  }
+
   &__frame {
     position: relative;
     width: 100%;
     transform: translateY(vmin(30px));
+
+    @include respond(lg) {
+      transform: unset;
+    }
 
     &::after {
       content: '';
       position: absolute;
       inset: 0;
       margin: auto;
-      height: vmin(302px);
+      height: vmin(290px);
       background: url(~/assets/images/border-machine.webp) no-repeat top center / cover;
       pointer-events: none;
+      // @include respond(lg) {
+      //   height: vmin(302px);
+      // }
     }
   }
 
   &__inner {
     padding: vmin(10px) vmin(11px);
-    background: url(~/assets/images/bg-machine.webp) no-repeat center / 104% 117%;
+    background: url(~/assets/images/bg-slot.webp) no-repeat center 35%/96% 88%;
   }
 
   &__grid {

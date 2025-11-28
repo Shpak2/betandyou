@@ -1,7 +1,20 @@
 @use "sass:math";
+@use "sass:map";
 @use "../variables/sizes" as *;
 
 @function vmin($target, $viewport: $viewport-mobile) {
   $vw-context: ($viewport * 0.01) * 1px;
   @return math.div($target, $vw-context) * 1vmin;
+}
+
+@mixin respond($size) {
+  $breakpoint: map.get($breakpoints, $size);
+
+  @if $breakpoint != null {
+    @media (min-width: $breakpoint) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint '#{$size}' not found in map.";
+  }
 }

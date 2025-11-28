@@ -40,14 +40,24 @@ const props = defineProps({
     transform: rotateX(-90deg) translateY(vmin(-60px));
     transform-origin: center top;
     animation: logo-enter .8s ease-out forwards 0.4s;
+    @include respond(lg) {
+      padding: 16px;
+    }
     &.link--small {
       margin: vmin(5px) auto vmin(5px) vmin(5px);
       animation: unset;
       opacity: 1;
       transform: unset;
+      grid-area: 1 / 1 / 2 / 4;
+      @include respond(lg) {
+        margin: 20px auto;
+      }
       & svg {
         width: vmin(182px);
         height: auto;
+        @include respond(lg) {
+          width: 182px;
+        }
       }
     }
   }

@@ -38,6 +38,12 @@ const letters = props.text.split("")
     box-shadow: 0px 0px vmin(10.88px) 0px $bg-cta-shadow;
     transform: translateY(vmin(700px));
     animation: bar-enter 0.8s ease-out 0.8s forwards;
+    @include respond(lg) {
+      padding: 17px 24px;
+      margin: 0 auto 8vh;
+      font-size: 32px;
+      justify-self: center;
+    }
     &__text {
       margin: 0;
       overflow: hidden;
